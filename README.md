@@ -1,5 +1,7 @@
 # CCRC Open · 0.2.178
 
+**仅限非商业使用** · [授权说明](#许可) · [致谢](CREDITS.md)
+
 Minecraft Java 1.20.1 / Forge · 中文控制室模组扩展
 
 本仓库公开从 CCRC 0.2.177 升级到 0.2.178 的功能源码和本地构建工具。构建需要自行提供有权使用的 0.2.177 基础包。仓库不包含基础包源码、整合包、游戏存档、模型贴图或音频文件。
@@ -42,4 +44,12 @@ python tools/assemble.py
 
 ## 许可
 
-本仓库原创代码按 [MIT](LICENSE) 发布。上游 CC_RC 的项目元数据标为 `All Rights Reserved`。基础包、合并模块和外部素材各自的授权不因本仓库而改变。发布本地构建出的合并包前，请单独确认相应分发权。
+本仓库原创代码采用 [PolyForm Noncommercial 1.0.0](LICENSE)。允许非商业使用、复制、修改、二次开发和再分发，无需公开修改后的源码。商业使用须另行取得授权。具体许可范围以协议原文为准。
+
+分发原版或修改版时，请附带许可全文或[协议链接](https://polyformproject.org/licenses/noncommercial/1.0.0)，并保留下列声明。
+
+Required Notice: Copyright (c) 2026 Nuclear-rea
+
+[首次提交 ed2391e](https://github.com/Nuclear-rea/CCRC-Open/tree/ed2391e7ea1ec940421f31f91b17c6a6921f7ead) 已按 MIT 发布，该版本的原有授权继续有效。
+
+上游 CC_RC 的项目元数据标为 `All Rights Reserved`。基础包、合并模块和外部素材各自的授权不因本仓库而改变。发布本地构建出的合并包前，请单独确认相应分发权。

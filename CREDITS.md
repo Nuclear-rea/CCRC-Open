@@ -16,6 +16,6 @@
 
 Special thanks to **Koyot Digital** and **Oakridge Nuclear Power Station** for inspiring the control rooms and instrumentation. We also thank the RBWR community, HaiOu-Redstone and the CC_RC contributors, the CCNR team, the projects listed above, and everyone who supplied references or tested the mod.
 
-本项目免费提供，仓库中的原创代码采用 MIT 许可。外部代码、素材、音频、游戏名称和商标的权利由各自权利人保留。署名仅表达感谢，不代表官方合作、授权或背书。
+本项目免费提供，仓库中的原创代码采用 [PolyForm Noncommercial 1.0.0](LICENSE) 许可，商业使用须另行取得授权。外部代码、素材、音频、游戏名称和商标的权利由各自权利人保留。署名仅表达感谢，不代表官方合作、授权或背书。
 
-This project is available free of charge. Original code in this repository is released under the MIT License. External code, assets, sounds and trademarks remain subject to their respective rights. Acknowledgement does not imply affiliation, licensing or endorsement.
+This project is available free of charge. Original code in this repository is released under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use requires separate permission. External code, assets, sounds and trademarks remain subject to their respective rights. Acknowledgement does not imply affiliation, licensing or endorsement.
