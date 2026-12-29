@@ -4,6 +4,14 @@
 
 感谢 [HaiOu-Redstone](https://github.com/HaiOu-Redstone) 和 [CC_RC 原项目贡献者](https://github.com/HaiOu-Redstone/CC_RC/graphs/contributors) 的基础工作。感谢 CCNR 团队和所有提供参考画面、参与测试与反馈的玩家。
 
+## 合并模组 / Bundled mod
+
+感谢 [bananaxiao2333](https://github.com/bananaxiao2333) 和 CCNR 团队开发与维护 [CCNR-RP 原项目](https://github.com/bananaxiao2333/CCNR-RP)。CCRC 0.2.178 沿用基础包中合并的 **CCNR-RP 2.35.0**，保留其原始版权声明及 MIT 许可。
+
+Thanks to **bananaxiao2333** and the **CCNR** team for developing and maintaining [CCNR-RP](https://github.com/bananaxiao2333/CCNR-RP). CCRC 0.2.178 includes CCNR-RP 2.35.0 from the base JAR. CCNR-RP remains under its original MIT license and is not subject to this repository’s noncommercial restriction.
+
+Copyright (c) 2026 CCNR · [MIT License](https://github.com/bananaxiao2333/CCNR-RP/blob/main/LICENSE)
+
 ## 技术项目
 
 - [Minecraft](https://www.minecraft.net/) 与 [Minecraft Forge](https://minecraftforge.net/) 提供游戏和模组运行环境。

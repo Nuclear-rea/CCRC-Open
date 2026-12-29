@@ -1,12 +1,20 @@
 # CCRC Open · 0.2.178
 
-**仅限非商业使用** · [授权说明](#许可) · [致谢](CREDITS.md)
+**本仓库原创扩展仅限非商业使用** · [授权说明](#许可) · [致谢](CREDITS.md)
 
 Minecraft Java 1.20.1 / Forge · 中文控制室模组扩展
 
 本仓库公开从 CCRC 0.2.177 升级到 0.2.178 的功能源码和本地构建工具。构建需要自行提供有权使用的 0.2.177 基础包。仓库不包含基础包源码、整合包、游戏存档、模型贴图或音频文件。
 
 特别感谢 **Koyot Digital**、**Oakridge Nuclear Power Station**、[HaiOu-Redstone / CC_RC](https://github.com/HaiOu-Redstone/CC_RC) 及 CCNR 社区。详见[中英文致谢](CREDITS.md)。
+
+## CCNR-RP 合并说明
+
+感谢 [bananaxiao2333](https://github.com/bananaxiao2333) 和 CCNR 团队开发的 [CCNR-RP](https://github.com/bananaxiao2333/CCNR-RP)。该模组提供角色管理、阵营关系、职业装备和经验结算等角色扮演功能。
+
+CCRC 0.2.177 基础包已将 **CCNR-RP 2.35.0**（`ccnr_rp`）合并到同一个 JAR 中，0.2.178 沿用此合并方式。使用合并包时，请勿再安装独立的 CCNR-RP，以免重复加载。需要查看或修改 RP 源码时，请访问上方原作者仓库。
+
+CCNR-RP 保留其[原始 MIT 许可](https://github.com/bananaxiao2333/CCNR-RP/blob/main/LICENSE)和 `Copyright (c) 2026 CCNR` 声明。合并包内的 `META-INF/LICENSE-CCNR-RP.txt` 包含许可全文。本仓库的非商业限制不适用于 CCNR-RP 本身。
 
 ## 本版内容
 
