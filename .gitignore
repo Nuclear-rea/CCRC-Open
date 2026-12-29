@@ -1,0 +1,15 @@
+*
+!*/
+!/.gitignore
+!/README.md
+!/CREDITS.md
+!/LICENSE
+!/build.gradle
+!/settings.gradle
+!/src/main/java/**/*.java
+!/tools/lighting/*.java
+!/tools/assemble.py
+!/tools/expected.json
+/libs/
+/build/
+/.gradle/

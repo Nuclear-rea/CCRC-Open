@@ -1,0 +1,12 @@
+plugins { id 'net.minecraftforge.gradle' version '[6.0,6.2)' }
+minecraft { mappings channel: 'official', version: '1.20.1' }
+repositories { mavenCentral() }
+configurations { lighting }
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.20'
+    compileOnly fileTree(dir:'libs',include:['CCRC-0.2.177-CCNR-RP-2.35.0.jar','*cc-tweaked*.jar','gfbs_main-*.jar','gfbs_auralis*.jar','emberbium*.jar'])
+    lighting 'org.ow2.asm:asm:9.9.1'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8'; options.release=17 }
+jar { archiveFileName='panel.jar'; finalizedBy 'reobfJar' }
+tasks.register('lightingTool', Copy) { from configurations.lighting; into layout.buildDirectory.dir('tools') }
