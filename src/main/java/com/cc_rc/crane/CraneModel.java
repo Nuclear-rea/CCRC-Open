@@ -27,7 +27,7 @@ public final class CraneModel {
     private static CraneModel cached;
 
     private final double half;
-    private final Mesh bridge = new Mesh(), windows = new Mesh(), truck = new Mesh(), wheel = new Mesh();
+    private final Mesh bridge = new Mesh(), truck = new Mesh(), wheel = new Mesh();
     private final Mesh carriage = new Mesh(), drum = new Mesh(), block = new Mesh();
     private final Mesh boxSlings = new Mesh(), rotorSlings = new Mesh(), rope = new Mesh();
 
@@ -37,7 +37,8 @@ public final class CraneModel {
             girder(side);
             bogies(side);
         }
-        cabin(-half + 3.9, 2.42);
+        // Cab meshes are lazy, shared between the two bridges, and released on resource reload.
+
         wheels();
         trolley();
         hook();
@@ -66,7 +67,7 @@ public final class CraneModel {
         bridge.emit(pose,out,0,spanLights);
         for (int side : SIDES) for (double z : AXLES) {
             pose.pushPose();
-            pose.translate(side * half, RADIUS, z);
+            pose.translate(side * half, RADIUS+.075, z);
             pose.mulPose(Axis.XP.rotation((float) (travel / RADIUS)));
             truck.emit(pose,out,light(-travel-z,226.5,Hoist.Z+side*half),null);
             pose.popPose();
@@ -88,13 +89,16 @@ public final class CraneModel {
         pose.popPose();
         pose.popPose();
         rope.size = 0;
-        rope.rod(WIRE, .067, tx,FALL,0, hx,hy+.63,hz, 12);
+        // Four independent falls with matching top guides and lower sheave tangencies.
+        for(int a:SIDES)for(int b:SIDES)
+            rope.rod(WIRE,.032,tx+a*.20,FALL,b*.44,hx+a*.20,hy+.47,hz+b*.44,8);
         rope.emit(pose,out,light(-travel-hz*.5,226+(hy+FALL)*.5,Hoist.Z+(tx+hx)*.5),null);
         pose.pushPose();
         pose.translate(hx, hy, hz);
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(90)); // The striped cheek plates face both rail ends.
-        block.emit(pose,out,hookLight,null);
+        if(cab==null)cab=new CabParts();
+        (cab.original?block:cab.hook).emit(pose,out,hookLight,null);
         pose.popPose();
         if (load == 2) boxSlings.emit(pose,out,hookLight,null);
         if (load == 1 || load == 3) {
@@ -102,7 +106,17 @@ public final class CraneModel {
             rotorSlings.emit(pose,out,hookLight,null);
         }
         pose.popPose();
-        windows.emit(pose,buffers.getBuffer(WINDOWS),light(-travel-2.42,225,Hoist.Z-half+3.9),null);
+        double cx=-travel-2.42,cz=Hoist.Z-half+3.9;
+        int cabLight=light(cx,225,cz);
+        if(cab==null)cab=new CabParts();
+        double distance=net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera()
+                .getPosition().distanceToSqr(cx,225,cz);
+        pose.pushPose();
+        try {
+            pose.translate(-half+3.9,0,2.42);
+            (distance<32*32?cab.near:cab.far).emit(pose,buffers.getBuffer(cab.original?SOLID:CAB_PAINT),cabLight,null);
+            cab.glass.emit(pose,buffers.getBuffer(WINDOWS),cabLight,null);
+        } finally {pose.popPose();}
     }
 
     private void girder(int side) {
@@ -128,9 +142,12 @@ public final class CraneModel {
             m.box(SUN, b,1.80,z-.49, s*(half-.44),1.91,z+.49);
             m.box(EDGE, b,1.12,z-.51, b-s*.09,2.31,z+.51);
         }
-        m.box(FRAME,-end,2.405,z-.17, end,2.45,z+.17);
-        m.box(IRON,-end,2.45,z-.065, end,2.545,z+.065);
-        m.box(RAIL,-end,2.535,z-.125, end,2.58,z+.125);
+        m.box(BLUE,-end,2.405,z-.195, end,2.45,z+.195);
+        m.box(0x4d5254,-end,2.45,z-.103,end,2.54,z+.103);
+        m.box(0x827d71,-end,2.531,z-.153,end,2.58,z+.153);
+        m.box(0xbdb5a4,-end,2.579,z-.083,end,2.583,z+.083);
+
+
         for (int s : SIDES) {
             m.box(GREY,s*end,2.40,z-.22, s*(end-.20),3.015,z+.22);
             m.box(BLUE,s*(end-.20),2.65,z-.13,s*(end-.31),2.94,z+.13);
@@ -138,7 +155,14 @@ public final class CraneModel {
         m.box(FRAME,-end,2.75,deckZ-.625, end,2.93,deckZ+.625);
         m.box(IRON,-end,2.93,deckZ-.625, end,2.993,deckZ+.625);
         m.floor(-end,end,3.0,deckZ-.565,deckZ+.565);
-        m.box(SUN,-end,2.983,side*2.215, end,3.006,side*2.30);
+        m.box(SUN,-end,2.983,side*2.215, end,3.006,side*2.34);
+        m.box(SUN,-end,2.984,side*3.26,end,3.006,side*3.36);
+        for(double x=-end+.08;x<end-.22;x+=.38){
+            double z1=side*2.22,z2=side*2.336;
+            double lo=min(z1,z2),hi=max(z1,z2);
+            m.face(RUBBER,new V(x,3.009,lo),new V(x+.096,3.009,hi),
+                new V(x+.232,3.009,hi),new V(x+.136,3.009,lo));
+        }
         m.box(RAIL,-end,2.825,side*3.397, end,3.112,side*3.48);
         m.box(IRON,-end,2.42,side*2.195, end,3.075,side*2.24);
         int n = (int) ceil(2*end/1.49);
@@ -253,10 +277,49 @@ public final class CraneModel {
         m.box(EDGE,-.343,2.02,-.49,.343,2.12,.49);
         m.rod(JOINT,.226,0,2.02,0,0,1.937,0,16);
         m.rod(BLUE,.143,0,1.94,0,0,FALL,0,16);
+        for(int a:SIDES)for(int b:SIDES){
+            m.rod(BLUE,.098,a*.20,2.033,b*.44,a*.20,FALL,b*.44,10);
+            m.rod(IRON,.069,a*.20,FALL,b*.44,a*.20,FALL-.036,b*.44,8);
+        }
     }
 
-    private void cabin(double x, double z) {
-        Mesh m=bridge;
+    private static final RenderType CAB_PAINT=RenderType.entitySolid(ResourceLocation.parse("cc_rc:textures/crane/cab183.png"));
+    private static CabParts cab;
+    static void releaseCab(){cab=null;}
+    private static final class CabParts {
+        final Mesh near=new Mesh(), far=new Mesh(), glass=new Mesh(), hook=new Mesh();
+        boolean original;
+        CabParts(){
+            try{
+                read("operator183",near);
+                read("operator183_far",far);
+                read("glazing183",glass);
+                read("hook184",hook);
+            }catch(Exception | LinkageError failure){
+                com.mojang.logging.LogUtils.getLogger().warn("[Cab183] using original cab geometry",failure);
+                original=true;near.size=far.size=glass.size=0;
+                legacy(near,glass,0,0);
+                far.data=near.data;far.size=near.size;
+            }
+        }
+        // Files store ordered quads. Keep their fourth corner even for triangular caps.
+        private static void read(String name,Mesh dest)throws Exception{
+            var id=ResourceLocation.parse("cc_rc:models/crane/"+name+".glb");
+            var model=com.erchien.modelloader.loader.ModelImporters.load(id);
+            if(model.allMeshes.size()!=1)throw new java.io.IOException(name);
+            var mesh=model.allMeshes.get(0);
+            if(mesh.vertexCount<=0||mesh.vertexCount>65536||mesh.vertexCount%4!=0||mesh.colors==null)
+                throw new java.io.IOException("Cab geometry "+name);
+            for(int i=0;i<mesh.vertexCount;i++){
+                int j=i*3,k=i*4;
+                int color=Math.round(mesh.colors[k]*255)<<16|Math.round(mesh.colors[k+1]*255)<<8|Math.round(mesh.colors[k+2]*255);
+                dest.vertex(new V(mesh.positions[j],mesh.positions[j+1],mesh.positions[j+2]),
+                   new V(mesh.normals[j],mesh.normals[j+1],mesh.normals[j+2]),color,mesh.colors[k+3],(name.equals("glazing183")||name.equals("hook184"))?.75f:mesh.uvs[2*i],(name.equals("glazing183")||name.equals("hook184"))?.75f:mesh.uvs[2*i+1]);
+            }
+        }
+    }
+
+    private static void legacy(Mesh m,Mesh windows,double x,double z) {
         m.box(BLUE,x-1.06,-1.90,z-.847,x+1.06,-1.78,z+.847);
         m.box(PAINT,x-1.05,-1.78,z-.83,x+1.05,-1.403,z+.83);
         m.box(EDGE,x-1.08,-1.435,z-.855,x+1.08,-1.367,z+.855);
