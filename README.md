@@ -4,7 +4,7 @@
 
 Minecraft Java 1.20.1 / Forge · 中文控制室模组扩展
 
-本仓库公开从 CCRC 0.2.177 升级到 0.2.178 的功能源码和本地构建工具。构建需要自行提供有权使用的 0.2.177 基础包。仓库不包含基础包源码、整合包、游戏存档、模型贴图或音频文件。
+本仓库公开从 CCRC 0.2.177 升级到 0.2.178 的功能源码和本地构建工具。构建需要自行提供有权使用的 0.2.177 基础包。仓库不包含基础包源码、整合包、游戏存档或音频文件。工业吊灯的模型和贴图随源码提供。
 
 特别感谢 **Koyot Digital**、**Oakridge Nuclear Power Station**、[HaiOu-Redstone / CC_RC](https://github.com/HaiOu-Redstone/CC_RC) 及 CCNR 社区。详见[中英文致谢](CREDITS.md)。
 
@@ -15,6 +15,23 @@ Minecraft Java 1.20.1 / Forge · 中文控制室模组扩展
 CCRC 0.2.177 基础包已将 **CCNR-RP 2.35.0**（`ccnr_rp`）合并到同一个 JAR 中，0.2.178 沿用此合并方式。使用合并包时，请勿再安装独立的 CCNR-RP，以免重复加载。需要查看或修改 RP 源码时，请访问上方原作者仓库。
 
 CCNR-RP 保留其[原始 MIT 许可](https://github.com/bananaxiao2333/CCNR-RP/blob/main/LICENSE)和 `Copyright (c) 2026 CCNR` 声明。合并包内的 `META-INF/LICENSE-CCNR-RP.txt` 包含许可全文。本仓库的非商业限制不适用于 CCNR-RP 本身。
+
+## 工业三管吊灯
+
+`src/lamp` 为 CCRC 增加两格吊灯 `cc_rc:triple_lamp`。此功能使用 GFBS Main 2.0-alpbv.1052 的常规灯网，采用 Minecraft 方块光。光源最高 15 级，向下最多 24 格，并向四边和四角补光。遇到遮挡会重新计算。照明范围取决于吊装高度和周围建筑。
+
+使用 JDK 17 和 Gradle 8.8，将 GFBS Main 放入 `libs/`，准备本地有权使用的 CCRC 0.2.233 包。以下命令仅编译灯具，并将它合入指定的 CCRC 包，保留其余功能和语言条目。
+
+```sh
+gradle -PlampOnly jar
+python tools/assemble_lamp.py libs/CCRC-0.2.233-tcr-CCNR-RP-2.35.0.jar
+```
+
+用 `build/CCRC-0.2.233-tcr-CCNR-RP-2.35.0-lamp.jar` 替换测试实例中的原 CCRC。保留原依赖，勿同时加载两个 CCRC 包或独立灯具预览模组。中间文件 `build/libs/lamp.jar` 不可单独安装。原型物品 `tcrlamp:triple` 不会自动迁移。
+
+- 用 `/give @s cc_rc:triple_lamp` 获取吊灯。沿梁的方向看，右击梁底，确保前后两格上方均有支撑。
+- 用 `/GFBsMain lamp control on @s` 和 `/GFBsMain lamp control off @s` 开关玩家所在维度的常规灯网。指令会影响该维度的其他联网灯具。
+- 验证时检查两个半块的亮灭状态，拆除任一端应同时移除另一端。共用的补光点在最后一盏关联灯关闭时回收。
 
 ## 本版内容
 

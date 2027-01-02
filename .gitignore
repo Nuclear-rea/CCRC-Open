@@ -13,3 +13,11 @@
 /libs/
 /build/
 /.gradle/
+!/src/lamp/resources/assets/cc_rc/blockstates/triple_lamp*.json
+!/src/lamp/resources/assets/cc_rc/models/block/triple_lamp*.json
+!/src/lamp/resources/assets/cc_rc/models/item/triple_lamp.json
+!/src/lamp/resources/assets/cc_rc/textures/block/triple_lamp/*.png
+!/src/lamp/resources/assets/cc_rc/lang/*.json
+!/src/lamp/resources/data/cc_rc/loot_tables/blocks/triple_lamp.json
+!/tools/assemble_lamp.py
+!/src/lamp/java/com/cc_rc/lighting/TripleLamp.java

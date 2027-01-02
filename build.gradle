@@ -10,3 +10,10 @@ dependencies {
 tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8'; options.release=17 }
 jar { archiveFileName='panel.jar'; finalizedBy 'reobfJar' }
 tasks.register('lightingTool', Copy) { from configurations.lighting; into layout.buildDirectory.dir('tools') }
+
+// Compile against the current GFBS API without rebuilding legacy crane/console patches.
+if (project.hasProperty('lampOnly')) {
+    sourceSets.main.java.setSrcDirs(['src/lamp/java'])
+    sourceSets.main.resources.setSrcDirs(['src/lamp/resources'])
+    jar { archiveFileName='lamp.jar' }
+}
